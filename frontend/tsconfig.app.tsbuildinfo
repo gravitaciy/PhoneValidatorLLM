@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/failreasonchart.tsx","./src/components/kpicards.tsx","./src/components/leadsovertimechart.tsx","./src/components/spinner.tsx","./src/components/stagechart.tsx","./src/components/statuspiechart.tsx","./src/hooks/usedashboard.ts"],"version":"6.0.2"}

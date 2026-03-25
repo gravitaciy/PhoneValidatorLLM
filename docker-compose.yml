@@ -17,11 +17,20 @@ services:
     env_file:
       - .env
     environment:
-      DB_HOST: db
+      DB_HOST: phone-validator-db
       DB_PORT: "5432"
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_NAME: phone_validator
+    depends_on:
+      - phone-validator-db
+
+  phone-validator-frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - phone-validator-backend
 
 volumes:
   pgdata:
