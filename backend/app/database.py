@@ -31,12 +31,10 @@ CREATE INDEX IF NOT EXISTS idx_pv_hash_lead
 
 async def init_db() -> None:
     global _pool
+    if not settings.DB_URL:
+        raise RuntimeError("DB_URL is required to initialize the database connection")
     _pool = await asyncpg.create_pool(
-        host=settings.DB_HOST,
-        port=settings.DB_PORT,
-        user=settings.DB_USER,
-        password=settings.DB_PASSWORD,
-        database=settings.DB_NAME,
+        dsn=settings.DB_URL,
         min_size=2,
         max_size=10,
     )

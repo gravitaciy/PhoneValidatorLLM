@@ -1,36 +1,35 @@
 services:
   phone-validator-db:
-    image: postgres:17
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: phone_validator
+    container_name: phone-validator-db
+    image: postgres:17-alpine
+    restart: unless-stopped
     ports:
       - "5444:5432"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_NAME}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - ./data/postgres_data:/var/lib/postgresql/data
 
   phone-validator-backend:
-    build: ./backend
+    build:
+      context: backend
+      dockerfile: ./Dockerfile
+    container_name: phone-validator-backend
     ports:
       - "8000:8000"
     env_file:
       - .env
-    environment:
-      DB_HOST: phone-validator-db
-      DB_PORT: "5432"
-      DB_USER: postgres
-      DB_PASSWORD: postgres
-      DB_NAME: phone_validator
-    depends_on:
-      - phone-validator-db
+    restart: always
 
   phone-validator-frontend:
-    build: ./frontend
-    ports:
-      - "3000:80"
-    depends_on:
-      - phone-validator-backend
-
-volumes:
-  pgdata:
+      build:
+        context: frontend
+        dockerfile: ./Dockerfile
+      container_name: phone-validator-frontend
+      ports:
+        - "5050:5000"
+      env_file:
+        - .env
+      restart: always
